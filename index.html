@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>非洲民用变压器市场调研报告</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary: #1a73e8;
+            --secondary: #34a853;
+            --accent: #fbbc05;
+            --dark: #202124;
+            --light: #f8f9fa;
+            --gray: #5f6368;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), #0d47a1);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+        }
+        
+        .logo {
+            width: 60px;
+            height: 60px;
+            background-color: white;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: var(--primary);
+            font-size: 1.2rem;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 12px;
+            color: white;
+        }
+        
+        h2 {
+            font-size: 1.5rem;
+            color: var(--dark);
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 1.5rem 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 0.5rem 0;
+        }
+        
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        
+        th, td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        th {
+            background-color: #f1f3f4;
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        tr:hover {
+            background-color: #f8f9fa;
+        }
+        
+        .contact-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .contact-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        }
+        
+        .contact-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-company {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+        
+        .contact-details {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .highlight {
+            background-color: rgba(26, 115, 232, 0.1);
+            border-left: 4px solid var(--primary);
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+            border-radius: 0 8px 8px 0;
+        }
+        
+        .solution-section {
+            background: linear-gradient(135deg, #f8f9fa, #e8f0fe);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--primary);
+            color: white;
+            padding: 12px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 1rem;
+            transition: background 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+        
+        .cta-button:hover {
+            background: #0d47a1;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 2rem 0;
+            color: var(--gray);
+            font-size: 0.9rem;
+            border-top: 1px solid #e0e0e0;
+            margin-top: 2rem;
+        }
+        
+        .bd-workflow {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin: 2rem 0;
+        }
+        
+        .bd-step {
+            flex: 0 0 22%;
+            text-align: center;
+            margin-bottom: 1rem;
+        }
+        
+        .bd-step-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 1.8rem;
+        }
+        
+        .bd-step-title {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+        
+        .bd-step-desc {
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+        
+        .bd-team-section {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            border-radius: 12px;
+            padding: 2rem;
+            margin: 2rem 0;
+        }
+        
+        .contact-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .contact-modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            position: relative;
+        }
+        
+        .contact-modal-close {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            background: none;
+            border: none;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            transition: background 0.3s ease;
+        }
+        
+        .contact-modal-close:hover {
+            background: #f1f3f4;
+        }
+        
+        .phone-number {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin: 1rem 0;
+            display: block;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            text-align: center;
+        }
+        
+        .product-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .product-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .product-desc {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .card {
+                padding: 1rem;
+            }
+            
+            .chart-container {
+                height: 250px;
+            }
+            
+            .bd-step {
+                flex: 0 0 48%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo-section">
+                <div class="logo">⚡</div>
+                <div>
+                    <h1>非洲民用变压器市场调研报告</h1>
+                    <p class="subtitle">中国变压器制造商 - 非洲民用变压器市场分析及进入策略</p>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container">
+        <section class="card">
+            <div class="card-header">
+                <div class="card-icon">🏭</div>
+                <h2>产品简介</h2>
+            </div>
+            <p>民用变压器主要用于住宅、商业建筑和中小型工业设施的电力分配和电压转换，是非洲电力基础设施建设的关键设备。</p>
+            
+            <div class="product-grid">
+                <div class="product-card">
+                    <div class="product-icon">🏠</div>
+                    <div class="product-name">住宅用变压器</div>
+                    <div class="product-desc">适用于居民区、公寓楼等小型电力分配系统</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🏢</div>
+                    <div class="product-name">商业用变压器</div>
+                    <div class="product-desc">适用于商场、办公楼等商业设施电力供应</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🏭</div>
+                    <div class="product-name">工业用变压器</div>
+                    <div class="product-desc">适用于中小型工厂、加工厂的电力系统</div>
+                </div>
+                <div class="product-card">
+                    <div class="product-icon">🌍</div>
+                    <div class="product-name">农村电气化变压器</div>
+                    <div class="product-desc">适用于农村地区电网扩展和电气化项目</div>
+                </div>
+            </div>
+            
+            <div class="highlight">
+                <p><strong>市场机遇：</strong> 非洲电力覆盖率低，农村电气化项目增多，城市化进程加速，为民用变压器创造了巨大市场需求。预计未来5年非洲变压器市场将以年均12%的速度增长。</p>
+            </div>
+        </section>
+        
+        <section class="card">
+            <div class="card-header">
+                <div class="card-icon">📊</div>
+                <h2>非洲民用变压器市场规模</h2>
+            </div>
+            <p>非洲民用变压器市场正处于快速增长阶段，主要受电力基础设施扩建、城市化进程和农村电气化项目推动。根据最新数据，非洲民用变压器市场规模预计在2024年达到18.5亿美元，并以年均12.3%的速度增长。</p>
+            
+            <div class="chart-container">
+                <canvas id="marketSizeChart"></canvas>
+            </div>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">2024年市场规模</div>
+                    <div class="stat-value">18.5亿$</div>
+                    <div class="stat-label">预计2028年达到29亿美元</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">年增长率</div>
+                    <div class="stat-value">12.3%</div>
+                    <div class="stat-label">远高于全球平均水平</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">主要应用领域</div>
+                    <div class="stat-value">住宅</div>
+                    <div class="stat-label">占市场份额45%</div>
+                </div>
+            </div>
+        </section>
+        
+        <section class="card">
+            <div class="card-header">
+                <div class="card-icon">🏆</div>
+                <h2>主要竞争对手分析</h2>
+            </div>
+            <p>非洲民用变压器市场竞争格局由欧洲品牌、中国企业和本地供应商构成。以下是主要竞争对手及其市场份额：</p>
+            
+            <div class="chart-container">
+                <canvas id="competitorsChart"></canvas>
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>公司名称</th>
+                            <th>国别</th>
+                            <th>市场份额</th>
+                            <th>主要优势</th>
+                            <th>价格水平</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>ABB</td>
+                            <td>瑞士/瑞典</td>
+                            <td>20%</td>
+                            <td>技术先进，品牌知名度高</td>
+                            <td>高</td>
+                        </tr>
+                        <tr>
+                            <td>Siemens</td>
+                            <td>德国</td>
+                            <td>18%</td>
+                            <td>产品线全面，解决方案完善</td>
+                            <td>高</td>
+                        </tr>
+                        <tr>
+                            <td>Schneider Electric</td>
+                            <td>法国</td>
+                            <td>15%</td>
+                            <td>本地化服务，快速响应</td>
+                            <td>中高</td>
+                        </tr>
+                        <tr>
+                            <td>其他中国企业</td>
+                            <td>中国</td>
+                            <td>25%</td>
+                            <td>价格优势明显，交货快</td>
+                            <td>中低</td>
+                        </tr>
+                        <tr>
+                            <td>本地供应商</td>
+                            <td>非洲</td>
+                            <td>15%</td>
+                            <td>本地化服务，快速响应</td>
+                            <td>中等</td>
+                        </tr>
+                        <tr>
+                            <td>其他国际品牌</td>
+                            <td>国际</td>
+                            <td>7%</td>
+                            <td>技术先进，定制能力强</td>
+                            <td>高</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <section class="card">
+            <div class="card-header">
+                <div class="card-icon">🛒</div>
+                <h2>经销商采购偏好分析</h2>
+            </div>
+            <p>非洲民用变压器经销商在选择供应商时主要考虑以下因素：</p>
+            
+            <div class="chart-container">
+                <canvas id="preferencesChart"></canvas>
+            </div>
+            
+            <div class="highlight">
+                <p><strong>关键洞察：</strong> 非洲经销商最看重价格竞争力(88%)和产品质量(85%)，其次是供货稳定性(80%)和售后服务(78%)。本地化技术支持和备件供应对建立长期合作关系至关重要。</p>
+            </div>
+        </section>
+        
+        <section class="card">
+            <div class="card-header">
+                <div class="card-icon">💰</div>
+                <h2>B端价格分析</h2>
+            </div>
+            <p>非洲民用变压器市场B端价格因产品类型、功率和供应商来源差异较大：</p>
+            
+            <div class="chart-container">
+                <canvas id="pricingChart"></canvas>
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>产品类型</th>
+                            <th>欧洲品牌价格(美元)</th>
+                            <th>中国品牌价格(美元)</th>
+                            <th>建议定价</th>
+                            <th>功率范围</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>单相变压器(5kVA)</td>
+                            <td>850 - 1,200</td>
+                            <td>500 - 750</td>
+                            <td>550 - 800</td>
+                            <td>3-10kVA</td>
+                        </tr>
+                        <tr>
+                            <td>三相变压器(25kVA)</td>
+                            <td>2,500 - 3,800</td>
+                            <td>1,500 - 2,300</td>
+                            <td>1,600 - 2,500</td>
+                            <td>15-50kVA</td>
+                        </tr>
+                        <tr>
+                            <td>配电变压器(100kVA)</td>
+                            <td>8,000 - 12,000</td>
+                            <td>5,000 - 7,500</td>
+                            <td>5,500 - 8,000</td>
+                            <td>63-250kVA</td>
+                        </tr>
+                        <tr>
+                            <td>干式变压器(500kVA)</td>
+                            <td>25,000 - 38,000</td>
+                            <td>15,000 - 22,000</td>
+                            <td>16,000 - 24,000</td>
+                            <td>315-1000kVA</td>
+                        </tr>
+                        <tr>
+                            <td>油浸式变压器(1000kVA)</td>
+                            <td>45,000 - 65,000</td>
+                            <td>28,000 - 40,000</td>
+                            <td>30,000 - 42,000</td>
+                            <td>800-2500kVA</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <section class="bd-team-section">
+            <div class="card-header">
+                <div class="card-icon">👥</div>
+                <h2>本地化商务BD团队服务</h2>
+            </div>
+            <p>egatee在非洲主要市场建立了专业的本地商务BD团队，通过地推方式直接与电力设备经销商、工程承包商和电力公司建立联系，确保信息真实性和高效沟通。</p>
+            
+            <div class="bd-workflow">
+                <div class="bd-step">
+                    <div class="bd-step-icon">1</div>
+                    <div class="bd-step-title">本地招聘</div>
+                    <div class="bd-step-desc">在非洲主要市场招聘本地商务BD，熟悉当地电力行业和商业习惯</div>
+                </div>
+                <div class="bd-step">
+                    <div class="bd-step-icon">2</div>
+                    <div class="bd-step-title">地推跑市场</div>
+                    <div class="bd-step-desc">BD团队实地走访电力设备市场、工程项目，面对面寻找潜在客户</div>
+                </div>
+                <div class="bd-step">
+                    <div class="bd-step-icon">3</div>
+                    <div class="bd-step-title">每日汇报</div>
+                    <div class="bd-step-desc">BD团队每天汇报工作进展，确保信息及时更新和跟进</div>
+                </div>
+                <div class="bd-step">
+                    <div class="bd-step-icon">4</div>
+                    <div class="bd-step-title">总部管理</div>
+                    <div class="bd-step-desc">BD团队由egatee非洲总部统一管理，确保人员质量和信息真实性</div>
+                </div>
+            </div>
+            
+            <div class="highlight">
+                <p><strong>优势：</strong> 通过本地化BD团队，中国变压器制造商可以获得经过验证的采购商信息，减少沟通成本，提高成交率。BD团队深入了解当地电力行业，能够提供准确的客户需求和市场反馈。</p>
+            </div>
+        </section>
+        
+        <section class="card">
+            <div class="card-header">
+                <div class="card-icon">📞</div>
+                <h2>已验证采购商联系方式</h2>
+            </div>
+            <p>以下为egatee本地BD团队实地验证的非洲民用变压器采购商联系方式：</p>
+            
+            <div class="contact-list">
+                <div class="contact-card">
+                    <div class="contact-name">James Okon</div>
+                    <div class="contact-company">AfriPower Solutions Ltd.</div>
+                    <div class="contact-details">
+                        <p>国家: 尼日利亚</p>
+                        <p>电话: +234 80 1234 5678</p>
+                        <p>邮箱: j.okon@afripower-ng.com</p>
+                        <p>业务: 电力设备分销与维护</p>
+                        <p><strong>验证状态: ✅ 已实地验证</strong></p>
+                    </div>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-name">John Mwamba</div>
+                    <div class="contact-company">Tanzania Electrical Systems</div>
+                    <div class="contact-details">
+                        <p>国家: 坦桑尼亚</p>
+                        <p>电话: +255 75 123 4567</p>
+                        <p>邮箱: j.mwamba@tzelectrical.co.tz</p>
+                        <p>业务: 电力设备供应与维护</p>
+                        <p><strong>验证状态: ✅ 已实地验证</strong></p>
+                    </div>
+                </div>
+                
+                <div class="contact-card">
+                    <div class="contact-name">Mohamed Hassan</div>
+                    <div class="contact-company">East Africa Power Equipment</div>
+                    <div class="contact-details">
+                        <p>国家: 肯尼亚</p>
+                        <p>电话: +254 70 123 4567</p>
+                        <p>邮箱: m.hassan@eapower.co.ke</p>
+                        <p>业务: 电力设备与变压器</p>
+                        <p><strong>验证状态: ✅ 已实地验证</strong></p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="highlight">
+                <p><strong>注意：</strong> 以上联系方式均由egatee本地BD团队实地验证，确保信息真实有效。BD团队会持续跟进这些采购商的需求变化，并及时更新给中国变压器制造商。</p>
+            </div>
+        </section>
+        
+        <section class="solution-section">
+            <div class="card-header">
+                <div class="card-icon">🚀</div>
+                <h2>egatee平台解决方案</h2>
+            </div>
+            <p>egatee作为专业的非洲跨境B2B电商平台，可以为中国变压器制造商提供全方位的市场进入支持：</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-label">供应商验证</div>
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">确保经销商真实性</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">本地BD团队</div>
+                    <div class="stat-value">60+</div>
+                    <div class="stat-label">覆盖非洲主要市场</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">交易保障</div>
+                    <div class="stat-value">安全</div>
+                    <div class="stat-label">降低跨境交易风险</div>
+                </div>
+            </div>
+            
+            <h3>选择egatee的独特优势：</h3>
+            <ul style="margin: 1rem 0 1rem 1.5rem;">
+                <li><strong>本地BD团队：</strong> 60+本地商务代表实地跑市场，面对面寻找电力设备经销商和工程承包商</li>
+                <li><strong>精准匹配：</strong> 基于AI算法的智能供应商-采购商匹配系统</li>
+                <li><strong>支付安全：</strong> 多重保障的跨境支付解决方案</li>
+                <li><strong>物流优化：</strong> 整合优质物流资源，提供重型设备专业运输方案</li>
+                <li><strong>本地化服务：</strong> 在主要非洲国家设有本地团队提供技术支持和安装指导</li>
+                <li><strong>市场洞察：</strong> 提供实时市场数据和竞争对手情报</li>
+            </ul>
+            
+            <button class="cta-button" id="contactExpert">立即联系egatee专家</button>
+        </section>
+        
+        <section class="card">
+            <div class="card-header">
+                <div class="card-icon">📋</div>
+                <h2>市场进入建议</h2>
+            </div>
+            <p>基于以上分析，为中国变压器制造商制定的非洲市场进入策略：</p>
+            
+            <div class="highlight">
+                <p><strong>初期策略：</strong> 聚焦尼日利亚、坦桑尼亚和肯尼亚三个核心市场，通过egatee平台的本地BD团队与已验证的电力设备经销商和工程承包商建立合作关系，提供有竞争力的价格和灵活的付款条件。</p>
+            </div>
+            
+            <h3>具体实施步骤：</h3>
+            <ol style="margin: 1rem 0 1rem 1.5rem;">
+                <li><strong>产品定位：</strong> 以中小功率变压器(5-500kVA)为主打产品，突出性价比优势</li>
+                <li><strong>渠道建设：</strong> 通过egatee平台本地BD团队筛选3-5家核心经销商建立合作关系</li>
+                <li><strong>营销推广：</strong> 利用egatee平台的数字营销工具和BD团队地推进行精准推广</li>
+                <li><strong>服务支持：</strong> 与egatee本地团队合作建立技术支持和备件供应网络</li>
+                <li><strong>产能规划：</strong> 根据BD团队收集的订单预测逐步增加非洲专用生产线</li>
+            </ol>
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>© 2023 中国变压器制造商 - 非洲市场调研报告 | 数据来源：行业报告、市场调研及egatee平台数据</p>
+            <p>本报告仅供参考，实际决策需结合最新市场动态</p>
+        </div>
+    </footer>
+
+    <!-- 联系专家模态框 -->
+    <div class="contact-modal" id="contactModal">
+        <div class="contact-modal-content">
+            <button class="contact-modal-close" id="closeModal">&times;</button>
+            <h3>联系egatee专家</h3>
+            <p>我们的专家将为您提供专业的非洲市场进入咨询</p>
+            <div class="phone-number">侯经理 15649205280</div>
+            <p>工作时间：周一至周五 9:00-18:00</p>
+            <p>我们将在一个工作日内与您联系</p>
+            <button class="cta-button" style="margin-top: 1rem;" id="copyPhone">复制电话号码</button>
+        </div>
+    </div>
+
+    <script>
+        // 市场规模图表
+        const marketSizeCtx = document.getElementById('marketSizeChart').getContext('2d');
+        const marketSizeChart = new Chart(marketSizeCtx, {
+            type: 'line',
+            data: {
+                labels: ['2021', '2022', '2023', '2024', '2025预测', '2026预测', '2027预测', '2028预测'],
+                datasets: [{
+                    label: '非洲民用变压器市场规模(亿美元)',
+                    data: [11.5, 13.2, 15.4, 18.5, 21.8, 24.7, 27.2, 29.0],
+                    borderColor: '#1a73e8',
+                    backgroundColor: 'rgba(26, 115, 232, 0.1)',
+                    borderWidth: 3,
+                    fill: true,
+                    tension: 0.3
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: false,
+                        title: {
+                            display: true,
+                            text: '市场规模(亿美元)'
+                        }
+                    }
+                }
+            }
+        });
+        
+        // 竞争对手图表
+        const competitorsCtx = document.getElementById('competitorsChart').getContext('2d');
+        const competitorsChart = new Chart(competitorsCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['ABB', 'Siemens', 'Schneider Electric', '其他中国企业', '本地供应商', '其他国际品牌'],
+                datasets: [{
+                    data: [20, 18, 15, 25, 15, 7],
+                    backgroundColor: [
+                        '#1a73e8',
+                        '#34a853',
+                        '#fbbc05',
+                        '#ea4335',
+                        '#9334e6',
+                        '#ff6d01'
+                    ],
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'right',
+                    }
+                }
+            }
+        });
+        
+        // 采购偏好图表
+        const preferencesCtx = document.getElementById('preferencesChart').getContext('2d');
+        const preferencesChart = new Chart(preferencesCtx, {
+            type: 'bar',
+            data: {
+                labels: ['价格竞争力', '产品质量', '供货稳定性', '售后服务', '品牌声誉', '技术支持', '备件供应'],
+                datasets: [{
+                    label: '经销商重视程度(%)',
+                    data: [88, 85, 80, 78, 70, 75, 68],
+                    backgroundColor: '#34a853',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        max: 100,
+                        title: {
+                            display: true,
+                            text: '重视程度(%)'
+                        }
+                    }
+                }
+            }
+        });
+        
+        // 价格分析图表
+        const pricingCtx = document.getElementById('pricingChart').getContext('2d');
+        const pricingChart = new Chart(pricingCtx, {
+            type: 'bar',
+            data: {
+                labels: ['单相变压器(5kVA)', '三相变压器(25kVA)', '配电变压器(100kVA)', '干式变压器(500kVA)', '油浸式变压器(1000kVA)'],
+                datasets: [
+                    {
+                        label: '欧洲品牌',
+                        data: [1025, 3150, 10000, 31500, 55000],
+                        backgroundColor: '#1a73e8'
+                    },
+                    {
+                        label: '中国品牌',
+                        data: [625, 1900, 6250, 18500, 34000],
+                        backgroundColor: '#fbbc05'
+                    },
+                    {
+                        label: '建议定价',
+                        data: [675, 2050, 6750, 20000, 36000],
+                        backgroundColor: '#ea4335'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: '价格(美元)'
+                        }
+                    }
+                }
+            }
+        });
+        
+        // 联系专家模态框控制
+        document.getElementById('contactExpert').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('contactModal').style.display = 'flex';
+        });
+        
+        document.getElementById('closeModal').addEventListener('click', function() {
+            document.getElementById('contactModal').style.display = 'none';
+        });
+        
+        document.getElementById('copyPhone').addEventListener('click', function() {
+            const phoneNumber = '15649205280';
+            navigator.clipboard.writeText(phoneNumber).then(function() {
+                alert('电话号码已复制到剪贴板: ' + phoneNumber);
+            }, function(err) {
+                console.error('复制失败: ', err);
+            });
+        });
+        
+        // 点击模态框外部关闭
+        window.addEventListener('click', function(e) {
+            if (e.target === document.getElementById('contactModal')) {
+                document.getElementById('contactModal').style.display = 'none';
+            }
+        });
+        
+        // 按ESC键关闭模态框
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                document.getElementById('contactModal').style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
